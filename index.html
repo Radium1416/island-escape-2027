@@ -48,7 +48,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <div class="activity"><span class="small">时间待协调 · 酒店外</span><h3>Hua Hin Shooting Range</h3><p>170 Soi Mu Ban Bo Fai, Hua Hin 77110。具体时段、项目及费用待确认。</p><a class="small" href="https://maps.app.goo.gl/HipFE196GwqZHZVM9" target="_blank" rel="noopener noreferrer">打开地点导航</a></div>
 </div><p class="subtle">酒店团体课程40分钟，课程及余位需向酒店核实。SPA为菜单未含服务费及税费价格。其他费用待确认。</p><div class="card" style="margin-top:12px"><b>安排原则</b><p>个别活动并行，集体活动同步。非固定活动尽量集中于1月1日下午及1月2日；例如打网球时其他伙伴可去SPA，不需要互相等待。统一保留用餐及休闲时间。</p></div></section>
 <section id="party"><div class="sectionhead"><h2>Travel Party</h2><span class="cn">华欣同行 6 人 · 信息收集与汇总</span></div><div class="card"><div class="toolbar"><div id="memberStatus" class="small">使用原私人邀请链接加入后查看六人信息。</div><button id="share" class="btn ghost" type="button">复制邀请链接</button></div><div id="people" class="people" style="margin-top:10px"></div>
-<div id="profileLocked" class="private-note" style="margin-top:12px">报名、航班及个人安排仅向已加入的同行伙伴显示。</div>
+<div id="profileLocked" class="private-note" style="margin-top:12px">已预填四人的活动意向。加入后可查看最新汇总、填写航班及修改自己的选择。</div>
 <div id="joinPanel"><h3>加入私人行程</h3><form id="joinForm" class="form"><label>邀请码<input id="invite" autocomplete="off" spellcheck="false" maxlength="64" required></label><label>选择你的名字<select id="nickname" required></select></label><div><button class="btn" type="submit">加入行程</button></div></form></div>
 <div id="profilePanel" class="hidden">
 <div id="roomPanel" class="toolbar accountbar hidden"><div><span id="who"></span><div class="small">本机记住选择 · 同行伙伴共享</div></div><div class="actions" style="margin:0"><button class="btn ghost" id="switchName" type="button">切换身份</button><button class="btn ghost" id="refresh">刷新</button><button class="btn ghost" id="logout">退出本机</button></div></div><div id="pick" class="form hidden"><b>选择你的名字</b><div id="rosterButtons" class="pickgrid"></div></div><div id="selectedPanel" class="hidden">
@@ -61,7 +61,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <details id="importDetails"><summary>批量导入已有报名</summary><p class="small">按六人名单导入，仅补充空白项目。</p><form id="importForm" class="form"><label>报名数据<textarea id="importData" rows="5" maxlength="1800" placeholder="粘贴整段报名数据"></textarea></label><button type="submit" class="btn ghost">导入到私人报名表</button></form></details>
 <div id="profileStatus" class="status" role="status" aria-live="polite"></div>
 <details id="privateTransport"><summary>接送详情（仅同行伙伴可见）</summary><p id="privateTransportView" class="small" style="white-space:pre-wrap"></p><form id="privateTransportForm" class="form"><label>接送安排及需核对事项<textarea id="privateTransportInput" maxlength="1800" rows="5" placeholder="填写确认函信息及接送待办"></textarea></label><button type="submit" class="btn ghost">保存私人接送备注</button></form><div id="privateTransportStatus" class="status" role="status" aria-live="polite"></div></details></div></div><div id="status" class="status" role="status" aria-live="polite"></div></div></section>
-<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播私人邀请链接。<br>网页版本 · V21</footer></main>
+<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播私人邀请链接。<br>网页版本 · V22</footer></main>
 <script>
 "use strict";
 const API="https://xzslpmdpqzbokmmnklfl.supabase.co";
@@ -124,16 +124,19 @@ function applyBatch(fixed,old,claims,rows){
 }
 $("nickname").innerHTML='<option value="">请选择</option>'+roster.map(n=>'<option>'+esc(n)+'</option>').join("");
 $("rosterButtons").innerHTML=roster.map(n=>'<button type="button" class="btn ghost" data-name="'+esc(n)+'">'+esc(n)+'</button>').join("");
+const initialActivities=[{"name":"Matthew","yoga2":"yes","sound2":"yes","yoga3":"yes","spa":"deep","spaDuration":"90"},{"name":"Alan","yoga2":"no","sound2":"yes","yoga3":"yes","spa":"aroma","spaDuration":"90","pt":"yes"},{"name":"Tian","yoga2":"yes","sound2":"no","yoga3":"no","spa":"aroma","spaDuration":"90"},{"name":"Campbell","spa":"aroma","spaDuration":"90"}];
 function collect(){
+ const edited=new Set();
  const fixed=new Map(roster.map(name=>[name,{name}])), old=new Map(), claims=new Map();
  for(const p of data.posts.filter(p=>!p.deleted&&!p.parent_id&&p.destination==="general"&&typeof p.body==="string").slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at))){
  try{if(isBatch(p)){applyBatch(fixed,old,claims,JSON.parse(p.body.slice(BATCH.length)));continue}if(p.body.startsWith(CLAIM)){const c=JSON.parse(p.body.slice(CLAIM.length));if(canonical(c.name)&&typeof c.alias==="string"){const k=normalizeName(c.alias),n=canonical(c.name);if(!claims.has(k)&&old.has(k)){claims.set(k,n);const existing=fixed.get(n);fixed.set(n,{...existing,...missingFields(existing,old.get(k))})}};continue}
  if(!isProfile(p))continue;const rows=JSON.parse(p.body.slice(MARKER.length));if(!Array.isArray(rows)||rows.length>6)continue;
- for(const obj of rows){const r=sanitizeProfile(obj),n=canonical(r.name),k=normalizeName(r.name);if(n)fixed.set(n,{...fixed.get(n),...r,name:n});else old.set(k,{...old.get(k),...r})}
+ for(const obj of rows){const r=sanitizeProfile(obj),n=canonical(r.name),k=normalizeName(r.name);if(n){if(obj.formVersion===22)edited.add(n);fixed.set(n,{...fixed.get(n),...r,name:n})}else old.set(k,{...old.get(k),...r})}
  }catch{}}
  const unclaimed=[];
  for(const [alias,row] of old){const name=claims.get(alias);if(!name){unclaimed.push(row);continue}
  }
+ for(const seed of initialActivities){if(!edited.has(seed.name)){const r=fixed.get(seed.name); fixed.set(seed.name,{...r,...missingFields(r,seed)})}}
  return {rows:[...fixed.values()],unclaimed}
 }
 function currentProfiles(){return collect().rows}
@@ -171,7 +174,7 @@ $("newProfile").onclick=()=>{if(!chosen)return;if(!$("profileEdit").open)loadPro
 
 
 
-async function postProfiles(records){if(!token)throw Error("请先加入私人行程");let content=MARKER+JSON.stringify(records.map(sanitizeProfile));if(content.length>2000)throw Error("数据超出单次保存上限，请分次提交");await rpc("post",{p_session:token,p_destination:"general",p_anchor:"itinerary",p_body:content,p_link:null,p_parent:null});await refresh()}
+async function postProfiles(records){if(!token)throw Error("请先加入私人行程");let content=MARKER+JSON.stringify(records.map(p=>({...sanitizeProfile(p),formVersion:22})));if(content.length>2000)throw Error("数据超出单次保存上限，请分次提交");await rpc("post",{p_session:token,p_destination:"general",p_anchor:"itinerary",p_body:content,p_link:null,p_parent:null});await refresh()}
 $("profileForm").addEventListener("submit",e=>{e.preventDefault();act(e.submitter,async()=>{try{if(!chosen||picking)return;const p={name:chosen};if(draftBase!==JSON.stringify(mine())){throw Error("资料已在其他设备更新，请收起表单后刷新再填写。")}
 for(let [k] of allFields)p[k]=$("field_"+k).value;if(!hasSpa(p)){p.spaDuration="";p.spaOther=""}else if(!p.spaDuration)throw Error("请选择SPA时长");if(p.spa==="other"&&!p.spaOther.trim())throw Error("请填写SPA项目");if(p.spa!=="other")p.spaOther="";await postProfiles([p]);$("profileEdit").open=false;drawProfiles(true);profileMessage("已保存 · 其他成员刷新后可见");}catch(e){profileMessage(explain(e),true)}})});
 $("importForm").addEventListener("submit",e=>{e.preventDefault();act(e.submitter,async()=>{try{let input=$("importData").value.trim(),records=JSON.parse(input);if(!Array.isArray(records)||!records.length||records.length>6)throw Error("请输入1–6位成员的有效数据");const revised=records.map(obj=>{const row=sanitizeProfile(obj),name=canonical(row.name);if(!name)throw Error("请使用名单中的名字");const aliases=obj.aliases||[];if(!Array.isArray(aliases)||aliases.some(x=>typeof x!=="string"||canonical(x)||x.length>24))throw Error("旧昵称无效");return {...row,name,aliases}});if(new Set(revised.map(r=>r.name)).size!==records.length)throw Error("姓名重复");const body=BATCH+JSON.stringify(revised);if(body.length>2000)throw Error("请分批导入");await rpc("post",{p_session:token,p_destination:"general",p_anchor:"itinerary",p_body:body,p_link:null,p_parent:null});await refresh();if(!data.posts.some(p=>p.body===body))throw Error("请刷新核对保存结果");$("importData").value="";$("importDetails").open=false;drawProfiles(true);profileMessage("已导入 "+records.length+" 位成员");}catch(e){profileMessage("导入失败："+explain(e),true)}})});
