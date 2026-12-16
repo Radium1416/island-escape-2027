@@ -56,12 +56,12 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <div class="mode" role="group" aria-label="报名表视图"><button id="showActivities" class="btn ghost" aria-pressed="true">活动报名</button><button id="showTravel" class="btn ghost" aria-pressed="false">航班与住宿</button><button id="showMembers" class="btn ghost" aria-pressed="false">按成员查看</button></div>
 <div id="profileSummary"></div>
 <p class="small">✓ 参加　— 不参加　· 待回复。活动选择为报名意向，尚未预订。SPA分别填写项目和时长。</p>
-<div class="actions"><button id="newProfile" class="btn">填写我的信息</button></div><details id="legacy" class="hidden"><summary>认领旧昵称下的报名</summary><div class="form"><label>选择你以前使用的昵称<select id="oldNick"></select></label><div id="oldPreview" class="small"></div><button class="btn ghost" id="mergeOld" type="button" disabled>确认认领</button></div></details>
+<div class="actions"><button id="newProfile" class="btn">填写我的信息</button></div>
 <details id="profileEdit"><summary id="editLabel">编辑我的资料</summary><form id="profileForm" class="form"><div class="activity-fields" id="activityFields"></div><div class="profile-fields" id="travelFields"></div><button class="btn" type="submit">保存到私人报名表</button></form></details>
 <details id="importDetails"><summary>批量导入已有报名</summary><p class="small">按六人名单导入，仅补充空白项目。</p><form id="importForm" class="form"><label>报名数据<textarea id="importData" rows="5" maxlength="1800" placeholder="粘贴整段报名数据"></textarea></label><button type="submit" class="btn ghost">导入到私人报名表</button></form></details>
 <div id="profileStatus" class="status" role="status" aria-live="polite"></div>
 <details id="privateTransport"><summary>接送详情（仅同行伙伴可见）</summary><p id="privateTransportView" class="small" style="white-space:pre-wrap"></p><form id="privateTransportForm" class="form"><label>接送安排及需核对事项<textarea id="privateTransportInput" maxlength="1800" rows="5" placeholder="填写确认函信息及接送待办"></textarea></label><button type="submit" class="btn ghost">保存私人接送备注</button></form><div id="privateTransportStatus" class="status" role="status" aria-live="polite"></div></details></div></div><div id="status" class="status" role="status" aria-live="polite"></div></div></section>
-<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播私人邀请链接。<br>网页版本 · V20</footer></main>
+<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播私人邀请链接。<br>网页版本 · V21</footer></main>
 <script>
 "use strict";
 const API="https://xzslpmdpqzbokmmnklfl.supabase.co";
@@ -109,12 +109,25 @@ const normalizeName=s=>String(s||"").trim().normalize("NFD").replace(/[\u0300-\u
 const canonical=s=>roster.find(n=>normalizeName(n)===normalizeName(s))||"";
 let chosen=token?canonical(storage.get("tripName20")):"",draftBase="",picking=!chosen;
 const CLAIM="THAILAND_2027_CLAIM_V1\n";
+const BATCH="THAILAND_ROSTER_2027_V21\n";
+const isBatch=p=>!p.deleted&&!p.parent_id&&p.destination==="general"&&typeof p.body==="string"&&p.body.startsWith(BATCH);
+function applyBatch(fixed,old,claims,rows){
+ for(const row of rows){
+ const name=canonical(row.name);if(!name)continue;
+ let current=fixed.get(name);
+ for(const alias of row.aliases||[]){
+ const k=normalizeName(alias);if(claims.has(k)||!old.has(k))continue;
+ current={...current,...missingFields(current,old.get(k))};claims.set(k,name)
+ }
+ fixed.set(name,{...current,...missingFields(current,sanitizeProfile(row))})
+ }
+}
 $("nickname").innerHTML='<option value="">请选择</option>'+roster.map(n=>'<option>'+esc(n)+'</option>').join("");
 $("rosterButtons").innerHTML=roster.map(n=>'<button type="button" class="btn ghost" data-name="'+esc(n)+'">'+esc(n)+'</button>').join("");
 function collect(){
  const fixed=new Map(roster.map(name=>[name,{name}])), old=new Map(), claims=new Map();
  for(const p of data.posts.filter(p=>!p.deleted&&!p.parent_id&&p.destination==="general"&&typeof p.body==="string").slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at))){
- try{if(p.body.startsWith(CLAIM)){const c=JSON.parse(p.body.slice(CLAIM.length));if(canonical(c.name)&&typeof c.alias==="string"){const k=normalizeName(c.alias),n=canonical(c.name);if(!claims.has(k)&&old.has(k)){claims.set(k,n);const existing=fixed.get(n);fixed.set(n,{...existing,...missingFields(existing,old.get(k))})}};continue}
+ try{if(isBatch(p)){applyBatch(fixed,old,claims,JSON.parse(p.body.slice(BATCH.length)));continue}if(p.body.startsWith(CLAIM)){const c=JSON.parse(p.body.slice(CLAIM.length));if(canonical(c.name)&&typeof c.alias==="string"){const k=normalizeName(c.alias),n=canonical(c.name);if(!claims.has(k)&&old.has(k)){claims.set(k,n);const existing=fixed.get(n);fixed.set(n,{...existing,...missingFields(existing,old.get(k))})}};continue}
  if(!isProfile(p))continue;const rows=JSON.parse(p.body.slice(MARKER.length));if(!Array.isArray(rows)||rows.length>6)continue;
  for(const obj of rows){const r=sanitizeProfile(obj),n=canonical(r.name),k=normalizeName(r.name);if(n)fixed.set(n,{...fixed.get(n),...r,name:n});else old.set(k,{...old.get(k),...r})}
  }catch{}}
@@ -138,20 +151,20 @@ if(!rows.length)$("profileSummary").innerHTML=top+'<p class="empty">尚未录入
 else if(view==="members")$("profileSummary").innerHTML=top+rows.map((r,i)=>'<div class="member-card"><div class="toolbar"><h4>'+esc(r.name)+'</h4>'+(r.name===chosen?'<span class="tag">我</span>':'')+'</div><p><b>已选：</b>'+esc([...choices.filter(([k])=>r[k]==="yes").map(([k,t])=>t),...(hasSpa(r)?[spaLabel(r)]:[])].join("、")||"待回复")+'</p>'+travel.filter(([k])=>r[k]).map(([k,t])=>'<p><b>'+esc(t)+'：</b>'+esc(r[k])+'</p>').join("")+'</div>').join("");
 else $("profileSummary").innerHTML=top+tableFor(rows,view);
 if(!$("profileEdit").open)loadProfileFields();
-const previous=$("oldNick").value;$("legacy").classList.toggle("hidden",!unclaimed.length);
-$("oldNick").innerHTML='<option value="">请选择旧昵称</option>'+unclaimed.map(r=>'<option>'+esc(r.name)+'</option>').join("");$("oldNick").value=previous;showLegacy();
+
+
 $("editLabel").textContent="编辑 "+chosen+" 的资料";$("newProfile").textContent="填写 / 更新 "+chosen+" 的资料"}
-function showLegacy(){const r=collect().unclaimed.find(r=>r.name===$("oldNick").value);$("oldPreview").textContent=r?describe(r)+"\n仅补充 "+chosen+" 的空白信息，已填写的项目优先保留。":"";$("mergeOld").disabled=!r||!chosen}
-$("oldNick").onchange=showLegacy;
-$("mergeOld").onclick=()=>act($("mergeOld"),async()=>{const alias=$("oldNick").value,name=chosen;if(!name||!collect().unclaimed.some(r=>r.name===alias)||!confirm("确认将 "+alias+" 的旧资料归入 "+name+"？"))return;
-await rpc("post",{p_session:token,p_destination:"general",p_anchor:"itinerary",p_body:CLAIM+JSON.stringify({alias,name}),p_link:null,p_parent:null});await refresh();$("legacy").open=false;profileMessage("已提交认领，请查看汇总。")});
+
+
+
+
 function loadProfileFields(){const r=mine()||{};draftBase=JSON.stringify(r);for(const [k] of allFields)$("field_"+k).value=r[k]||"";updateSpaFields()}
 function updateSpaFields(){let p=$("field_spa").value,d=$("field_spaDuration").value,active=!!p&&p!=="no";$("field_spaDuration").disabled=!active;$("field_spaDuration").required=active;$("spaOtherLabel").classList.toggle("hidden",p!=="other");$("field_spaOther").required=p==="other";$("spaHint").textContent=spaNeedsCheck(p,d)?"所选时长未在该项目菜单中列出，需向酒店询价确认。":"项目及时长将用于统一协调预约。"}
 $("activityFields").innerHTML=choices.slice(0,3).map(([k,label])=>'<label>'+esc(label)+'<select id="field_'+k+'"><option value="">待回复</option><option value="yes">参加</option><option value="no">不参加</option></select></label>').join("")+'<label>SPA 项目<select id="field_spa"><option value="">待回复</option>'+Object.entries(spaProjects).map(([k,t])=>'<option value="'+k+'">'+esc(t)+'</option>').join("")+'<option value="no">不参加</option></select></label><label>SPA 时长<select id="field_spaDuration"><option value="">请选择</option><option value="60">60分钟</option><option value="90">90分钟</option><option value="120">120分钟</option></select></label><label id="spaOtherLabel" class="hidden">其他 SPA 项目<input id="field_spaOther" maxlength="160" placeholder="填写项目名称"></label><span class="small wide" id="spaHint"></span>'+choices.slice(3).map(([k,label])=>'<label>'+esc(label)+'<select id="field_'+k+'"><option value="">待回复</option><option value="yes">参加</option><option value="no">不参加</option></select></label>').join("");
 $("field_spa").onchange=updateSpaFields;$("field_spaDuration").onchange=updateSpaFields;
 $("travelFields").innerHTML=travel.map(([k,label])=>'<label>'+esc(label)+'<input id="field_'+k+'" maxlength="160" placeholder="待收集"></label>').join("");
 $("showActivities").onclick=()=>setProfileView("activities");$("showTravel").onclick=()=>setProfileView("travel");$("showMembers").onclick=()=>setProfileView("members");
-function pickName(n){if(mutation||!roster.includes(n))return;chosen=n;picking=false;storage.set("tripName20",n);$("profileEdit").open=false;$("legacy").open=false;$("oldNick").value="";profileMessage("");render();loadProfileFields()}
+function pickName(n){if(mutation||!roster.includes(n))return;chosen=n;picking=false;storage.set("tripName20",n);$("profileEdit").open=false;profileMessage("");render();loadProfileFields()}
 $("rosterButtons").onclick=e=>{const b=e.target.closest("[data-name]");if(b)pickName(b.dataset.name)};
 $("switchName").onclick=()=>{if(mutation||($("profileEdit").open&&!confirm("切换身份会放弃未保存的修改，继续吗？")))return;$("profileEdit").open=false;picking=true;render();$("pick").scrollIntoView({block:"nearest"})};
 $("newProfile").onclick=()=>{if(!chosen)return;if(!$("profileEdit").open)loadProfileFields();$("profileEdit").open=true;$("profileEdit").scrollIntoView({behavior:"smooth",block:"start"})};
@@ -161,13 +174,13 @@ $("newProfile").onclick=()=>{if(!chosen)return;if(!$("profileEdit").open)loadPro
 async function postProfiles(records){if(!token)throw Error("请先加入私人行程");let content=MARKER+JSON.stringify(records.map(sanitizeProfile));if(content.length>2000)throw Error("数据超出单次保存上限，请分次提交");await rpc("post",{p_session:token,p_destination:"general",p_anchor:"itinerary",p_body:content,p_link:null,p_parent:null});await refresh()}
 $("profileForm").addEventListener("submit",e=>{e.preventDefault();act(e.submitter,async()=>{try{if(!chosen||picking)return;const p={name:chosen};if(draftBase!==JSON.stringify(mine())){throw Error("资料已在其他设备更新，请收起表单后刷新再填写。")}
 for(let [k] of allFields)p[k]=$("field_"+k).value;if(!hasSpa(p)){p.spaDuration="";p.spaOther=""}else if(!p.spaDuration)throw Error("请选择SPA时长");if(p.spa==="other"&&!p.spaOther.trim())throw Error("请填写SPA项目");if(p.spa!=="other")p.spaOther="";await postProfiles([p]);$("profileEdit").open=false;drawProfiles(true);profileMessage("已保存 · 其他成员刷新后可见");}catch(e){profileMessage(explain(e),true)}})});
-$("importForm").addEventListener("submit",e=>{e.preventDefault();act(e.submitter,async()=>{try{let input=$("importData").value.trim(),records=JSON.parse(input);if(!Array.isArray(records)||!records.length||records.length>6)throw Error("请输入1–6位成员的有效数据");const existing=currentProfiles();const revised=records.map(obj=>{let r=sanitizeProfile(obj);const n=canonical(r.name);if(!n)throw Error("请使用名单上的英文名。旧昵称请在认领区处理。");return missingFields(existing.find(x=>x.name===n),r)});if(new Set(revised.map(r=>r.name)).size!==records.length)throw Error("请勿重复填写同一位成员");await postProfiles(revised);$("importData").value="";$("importDetails").open=false;drawProfiles(true);profileMessage("已导入 "+records.length+" 位成员");}catch(e){profileMessage("导入失败："+explain(e),true)}})});
+$("importForm").addEventListener("submit",e=>{e.preventDefault();act(e.submitter,async()=>{try{let input=$("importData").value.trim(),records=JSON.parse(input);if(!Array.isArray(records)||!records.length||records.length>6)throw Error("请输入1–6位成员的有效数据");const revised=records.map(obj=>{const row=sanitizeProfile(obj),name=canonical(row.name);if(!name)throw Error("请使用名单中的名字");const aliases=obj.aliases||[];if(!Array.isArray(aliases)||aliases.some(x=>typeof x!=="string"||canonical(x)||x.length>24))throw Error("旧昵称无效");return {...row,name,aliases}});if(new Set(revised.map(r=>r.name)).size!==records.length)throw Error("姓名重复");const body=BATCH+JSON.stringify(revised);if(body.length>2000)throw Error("请分批导入");await rpc("post",{p_session:token,p_destination:"general",p_anchor:"itinerary",p_body:body,p_link:null,p_parent:null});await refresh();if(!data.posts.some(p=>p.body===body))throw Error("请刷新核对保存结果");$("importData").value="";$("importDetails").open=false;drawProfiles(true);profileMessage("已导入 "+records.length+" 位成员");}catch(e){profileMessage("导入失败："+explain(e),true)}})});
 const TRANSPORT_MARKER="THAILAND_2027_LOGISTICS_V1\n";
 let transportLoaded="";
 function currentTransport(){const eligible=data.posts.filter(p=>!p.deleted&&!p.parent_id&&p.destination==="general"&&typeof p.body==="string"&&p.body.startsWith(TRANSPORT_MARKER)).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));return eligible.length?eligible[eligible.length-1].body.slice(TRANSPORT_MARKER.length):""}
 function renderTransport(){let t=currentTransport();$("privateTransportView").textContent=t||"接送备注尚未填写，组织者可在下方补充。";if(!$("privateTransport").open||$("privateTransportInput").value===transportLoaded){$("privateTransportInput").value=t;transportLoaded=t}}
 $("privateTransportForm").addEventListener("submit",e=>{e.preventDefault();act(e.submitter,async()=>{try{const t=$("privateTransportInput").value.trim();await rpc("post",{p_session:token,p_destination:"general",p_anchor:"itinerary",p_body:TRANSPORT_MARKER+t,p_link:null,p_parent:null});transportLoaded=t;await refresh();$("privateTransportStatus").textContent="私人接送备注已保存"}catch(e){$("privateTransportStatus").textContent=explain(e)}})});
-function joinState(ok){$("joinPanel").classList.toggle("hidden",ok);$("roomPanel").classList.toggle("hidden",!ok);$("profilePanel").classList.toggle("hidden",!ok);$("profileLocked").classList.toggle("hidden",ok);if(!ok){$("people").innerHTML="";$("memberStatus").textContent="使用原私人邀请链接加入后查看六人信息。";$("profileSummary").innerHTML="";$("profileEdit").open=false;$("oldNick").innerHTML="";$("oldPreview").textContent="";$("who").textContent="";$("selectedPanel").classList.add("hidden");$("importData").value="";for(let [k] of allFields)$("field_"+k).value="";profileSnapshot="";profileMessage("");$("privateTransport").open=false;$("privateTransportView").textContent="";$("privateTransportInput").value="";$("privateTransportStatus").textContent="";transportLoaded="";updateSpaFields()}}
+function joinState(ok){$("joinPanel").classList.toggle("hidden",ok);$("roomPanel").classList.toggle("hidden",!ok);$("profilePanel").classList.toggle("hidden",!ok);$("profileLocked").classList.toggle("hidden",ok);if(!ok){$("people").innerHTML="";$("memberStatus").textContent="使用原私人邀请链接加入后查看六人信息。";$("profileSummary").innerHTML="";$("profileEdit").open=false;$("who").textContent="";$("selectedPanel").classList.add("hidden");$("importData").value="";for(let [k] of allFields)$("field_"+k).value="";profileSnapshot="";profileMessage("");$("privateTransport").open=false;$("privateTransportView").textContent="";$("privateTransportInput").value="";$("privateTransportStatus").textContent="";transportLoaded="";updateSpaFields()}}
 function render(){const ready=chosen&&!picking;$("pick").classList.toggle("hidden",!!ready);$("selectedPanel").classList.toggle("hidden",!ready);$("switchName").classList.toggle("hidden",!ready);$("who").textContent=ready?"当前身份 · "+chosen:"已加入私人行程";$("memberStatus").textContent="华欣同行 · 6 人";if(ready){drawProfiles();renderTransport()}}
 async function refresh(quiet=false){if(!token||loading)return;loading=true;let myGen=gen;try{const fresh=await rpc("snapshot",{p_session:token});if(myGen!==gen)return;data=fresh;joinState(true);render();status("已同步 · "+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}));}catch(e){if(myGen!==gen)return;status(explain(e),true);if(String(e.message).includes("Invalid session")){token="";chosen="";picking=true;storage.remove("tripName20");storage.remove("islandSessionV1");joinState(false)}}finally{loading=false}}
 async function act(button,fn){if(mutation)return;mutation=true;button.disabled=true;try{await fn()}catch(e){status(explain(e),true)}finally{mutation=false;button.disabled=false}}
