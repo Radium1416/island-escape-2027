@@ -22,7 +22,26 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 .gblock{position:absolute;top:0;height:100%;padding:0;border:0;background:transparent;color:white;font-size:12px;line-height:30px}.gblock span{display:block;overflow:hidden;white-space:nowrap;border-radius:4px;margin:0 1px}.gblock[aria-pressed=true] span{outline:2px solid #283d32;outline-offset:1px}.gblock:focus-visible{z-index:1}.gblock.moment span{font-size:11px;border-left:3px solid #b18944;border-radius:0 4px 4px 0;background:none!important;color:#735723!important;text-align:left;padding-left:2px}
 .ginfo{padding:11px 12px;background:#f4f2e9;border-radius:6px;margin-top:10px;font-size:13px;line-height:1.7}.ginfo b{display:block;color:var(--green)}#dayChart .subtle{margin:9px 0 0}#dayChart summary{cursor:pointer;font-weight:600;font-size:14px}.ghelp,.gskip{display:none}@media(max-width:920px){.gskip:not([hidden]){display:flex;gap:10px;margin-bottom:8px}.gskip button{background:transparent;color:var(--green);font-size:12px;border:1px solid var(--line);border-radius:18px;padding:5px 14px}}
 @media(max-width:850px){#dayChart{padding:10px}.gname{font-size:12px;padding-left:5px}.grow{grid-template-columns:74px minmax(0,1fr)}.daypick button{font-size:13px;padding:3px}.ghelp{display:inline}.gkey{gap:5px 10px;font-size:11px}}
-@media print{#dayChart{display:none}#dayLists[hidden]{display:block!important}}</style></head>
+@media print{#dayChart{display:none}#dayLists[hidden]{display:block!important}}
+#dayChart .grow{grid-template-columns:var(--name,82px) 6fr 12fr 4fr 36px}
+.gwide{min-width:1570px}.overview .gwide{min-width:0}
+.gdates .dateband{background:#e2e9df;font-size:13px;font-weight:600;height:32px;line-height:32px}.gdates .dateband span{position:sticky;left:calc(var(--name,82px) + 5px);padding:0 5px;white-space:nowrap}
+.gdates .dateband:nth-child(3){background:#f0e6d2}
+.gwide .grow>div:nth-child(3),.gwide .grow>div:nth-child(4){box-shadow:inset 2px 0 #b7b7a7}
+.gwide .gtrack,.gwide .dateband{min-width:0}.gwide .gaxis span{font-size:11px}.gwide .gname{z-index:3}
+.gwide .gblock{z-index:1}.gwide .gblock:focus-visible{z-index:2}
+.gwide .moment{min-width:3px}.gwide .moment span{padding:0 0 0 1px;font-size:11px}
+.gwide .gblock[aria-pressed=true] span{outline-offset:0}
+.gview{--name:82px}.gview.overview .gtrack{height:39px}.gview.overview .gaxis .gtrack{height:30px}
+.gview.overview .gblock span{font-size:11px;line-height:26px}
+.gview.overview .moment span{font-size:0}
+.gview.overview .gaxis .odd{display:none}
+.gview.overview .gblock.earlyBlock span{font-size:0}
+.gview.overview .gblock.moment span{background:#efe2bf!important}
+.glist h4{margin:16px 0 6px}
+@media(max-width:1150px){.gview.overview .gblock span{font-size:0;margin:0 0.5px;border-radius:2px}.gview.overview .gaxis .minor{display:none}.gview.overview .gaxis span{font-size:10px;padding-left:2px}.gview.overview .gdates .dateband span{font-size:11px;padding:0 2px}.gview.overview .weekday{display:none}}
+@media(max-width:850px){.gview{--name:70px}.gview.overview{--tail:14px}.gview.overview .grow{grid-template-columns:70px 6fr 12fr 4fr 14px!important}.daypick button{font-size:12px}.gview.overview .gaxis .suffix{display:none}.gview.overview .gdates .dateband span{left:70px}.gview.overview .gblock.moment span{border-left-width:2px}}
+</style></head>
 <body><main class="shell">
 <div class="masthead"><a class="brand" href="#home">Thailand Escape · 2027</a><nav class="nav" aria-label="章节"><a href="#maps">地图</a><a href="#itinerary">行程</a><a href="#logistics">交通</a><a href="#activities">活动</a><a href="#party">华欣报名</a></nav></div>
 <header class="hero" id="home"><div class="hero-copy"><div class="eyebrow">New Year's Getaway</div><h1>Bangkok to Hua Hin</h1><p>曼谷跨年 · 华欣度假</p><div class="dates">31 DEC 2026 — 03 JAN 2027　·　曼谷跨年 7 人 · 华欣 6 人出发，7 人返程</div></div><span class="hero-credit">跨年旅行概念图 · AI 创作</span></header>
@@ -51,7 +70,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <section id="stays"><div class="sectionhead"><h2>Our Stays</h2><span class="cn">曼谷及华欣</span></div><div class="grid">
 <div class="card"><span class="tag">12/31 · 曼谷</span><h3 style="margin-top:10px">Four Points Sukhumvit 22<br>Andaz One Bangkok</h3><p>1 月 1 日出发的六人中，五人住 Four Points，一人住 Andaz。仅参加跨年的朋友另计。</p><div class="actions"><a class="btn ghost" href="https://www.marriott.com/en-us/hotels/bkkfo-four-points-bangkok-sukhumvit-22/overview/" target="_blank" rel="noopener noreferrer">Four Points 官网</a><a class="btn ghost" href="https://www.hyatt.com/andaz/en-US/bkkaz-andaz-one-bangkok" target="_blank" rel="noopener noreferrer">Andaz 官网</a></div></div>
 <div class="card"><span class="tag">1/1–1/3 · 华欣</span><h3 style="margin-top:10px">The Barai Hua Hin</h3><p>六人入住两晚，另有一位朋友 1 月 2 日抵达华欣。酒店园区内有 wellness 课程、SPA、Hyatt 网球场等。</p><div class="actions"><a class="btn ghost" href="https://www.hyatt.com/unbound-collection/en-US/hhqub-the-barai-hua-hin" target="_blank" rel="noopener noreferrer">酒店官网</a><a class="btn ghost" href="https://www.hyatt.com/unbound-collection/en-US/hhqub-the-barai-hua-hin/spa" target="_blank" rel="noopener noreferrer">SPA 官网</a></div></div></div></section>
-<section id="activities"><div class="sectionhead"><h2>Wellness & Leisure</h2><span class="cn">活动甘特图 · 泰国当地时间</span></div><div id="schedule"><div id="dayChart" hidden></div><div id="dayLists"><div class="card agenda"><h3>1/1 周五 · 抵达华欣</h3><div class="slot shared"><time>14:00</time><div><b>午餐及入住</b></div></div><div class="slot"><time>16:30–18:00</time><div><b>Hyatt 网球场</b><br>Matthew、Tian、Campbell</div></div><div class="slot"><time>16:30–18:00</time><div><b>芳香精油 SPA · 90 分钟</b><br>Alan、Sheryl（项目和时长暂定）</div></div><div class="slot shared"><time>19:00</time><div><b>集体晚餐</b></div></div></div><div class="card agenda"><h3>1/2 周六 · 华欣</h3><div class="slot"><time>08:00–08:40</time><div><b>日月瑜伽</b><br>Matthew、Tian</div></div><div class="slot"><time>09:00–10:00</time><div><b>私教课</b><br>Alan</div></div><div class="slot"><time>10:30–11:10</time><div><b>音疗</b><br>Matthew、Alan、Tian、Campbell</div></div><div class="slot shared"><time>12:00–13:30</time><div><b>集体午餐</b></div></div><div class="slot"><time>14:00–16:30</time><div><b>射击 · 含往返</b><br>Campbell、Élodie</div></div><div class="slot"><time>14:30–16:00</time><div><b>深层肌肉 SPA · 90 分钟</b><br>Matthew</div></div><div class="slot"><time>14:30–16:00</time><div><b>芳香精油 SPA · 90 分钟</b><br>Tian</div></div><div class="slot"><time>17:30–18:30</time><div><b>芳香精油 SPA · 60 分钟</b><br>Campbell</div></div><div class="slot shared"><time>19:00</time><div><b>集体晚餐</b></div></div></div><div class="card agenda"><h3>1/3 周日 · 返程</h3><div class="slot"><time>08:00–08:40</time><div><b>拜日瑜伽</b><br>Matthew、Alan</div></div><div class="slot shared"><time>09:00–11:00</time><div><b>早餐及自由活动</b></div></div><div class="slot shared"><time>11:30</time><div><b>退房、简餐</b></div></div><div class="slot shared"><time>12:00</time><div><b>七人出发返回曼谷机场</b></div></div></div></div></div><details><summary>活动介绍、SPA 价格及射击场导航</summary><div class="activities">
+<section id="activities"><div class="sectionhead"><h2>Wellness & Leisure</h2><span class="cn">1/1 下午至 1/3 中午 · 泰国时间</span></div><div id="schedule"><div id="dayChart" hidden></div><div id="dayLists"><div class="card agenda"><h3>1/1 周五 · 抵达华欣</h3><div class="slot shared"><time>14:00</time><div><b>午餐及入住</b></div></div><div class="slot"><time>16:30–18:00</time><div><b>Hyatt 网球场</b><br>Matthew、Tian、Campbell</div></div><div class="slot"><time>16:30–18:00</time><div><b>芳香精油 SPA · 90 分钟</b><br>Alan、Sheryl（项目和时长暂定）</div></div><div class="slot shared"><time>19:00</time><div><b>集体晚餐</b></div></div></div><div class="card agenda"><h3>1/2 周六 · 华欣</h3><div class="slot"><time>08:00–08:40</time><div><b>日月瑜伽</b><br>Matthew、Tian</div></div><div class="slot"><time>09:00–10:00</time><div><b>私教课</b><br>Alan</div></div><div class="slot"><time>10:30–11:10</time><div><b>音疗</b><br>Matthew、Alan、Tian、Campbell</div></div><div class="slot shared"><time>12:00–13:30</time><div><b>集体午餐</b></div></div><div class="slot"><time>14:00–16:30</time><div><b>射击 · 含往返</b><br>Campbell、Élodie</div></div><div class="slot"><time>14:30–16:00</time><div><b>深层肌肉 SPA · 90 分钟</b><br>Matthew</div></div><div class="slot"><time>14:30–16:00</time><div><b>芳香精油 SPA · 90 分钟</b><br>Tian</div></div><div class="slot"><time>17:30–18:30</time><div><b>芳香精油 SPA · 60 分钟</b><br>Campbell</div></div><div class="slot shared"><time>19:00</time><div><b>集体晚餐</b></div></div></div><div class="card agenda"><h3>1/3 周日 · 返程</h3><div class="slot"><time>08:00–08:40</time><div><b>拜日瑜伽</b><br>Matthew、Alan</div></div><div class="slot shared"><time>09:00–11:00</time><div><b>早餐及自由活动</b></div></div><div class="slot shared"><time>11:30</time><div><b>退房、简餐</b></div></div><div class="slot shared"><time>12:00</time><div><b>七人出发返回曼谷机场</b></div></div></div></div></div><details><summary>活动介绍、SPA 价格及射击场导航</summary><div class="activities">
 <div class="activity"><span class="small">1/2 · 08:00–08:40</span><h3>Sun Moon Yoga</h3><p>日月瑜伽</p></div>
 <div class="activity"><span class="small">1/2 · 10:30–11:10</span><h3>Restorative Vibrational Balance</h3><p>音疗课程</p></div>
 <div class="activity"><span class="small">1/3 · 08:00–08:40</span><h3>Sun Salutation Yoga</h3><p>拜日瑜伽</p></div>
@@ -74,7 +93,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <details id="importDetails"><summary>批量导入已有报名</summary><p class="small">按六人名单导入，仅补充空白项目。</p><form id="importForm" class="form"><label>报名数据<textarea id="importData" rows="5" maxlength="1800" placeholder="粘贴整段报名数据"></textarea></label><button type="submit" class="btn ghost">导入到私人报名表</button></form></details>
 <div id="profileStatus" class="status" role="status" aria-live="polite"></div>
 <details id="privateTransport"><summary>接送详情（仅同行伙伴可见）</summary><p id="privateTransportView" class="small" style="white-space:pre-wrap"></p><form id="privateTransportForm" class="form"><label>接送安排及需核对事项<textarea id="privateTransportInput" maxlength="1800" rows="5" placeholder="填写确认函信息及接送待办"></textarea></label><button type="submit" class="btn ghost">保存私人接送备注</button></form><div id="privateTransportStatus" class="status" role="status" aria-live="polite"></div></details></div></div><div id="status" class="status" role="status" aria-live="polite"></div></div></section>
-<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播私人邀请链接。<br>网页版本 · V27</footer></main>
+<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播私人邀请链接。<br>网页版本 · V28</footer></main>
 <script>
 "use strict";
 const API="https://xzslpmdpqzbokmmnklfl.supabase.co";
@@ -254,38 +273,51 @@ function build(day){
  return events
 }
 const events=days.map(build);
-box.innerHTML='<div class="daypick" role="group" aria-label="选择活动日期">'+days.map((d,i)=>'<button type="button" data-day="'+i+'">'+d.querySelector('h3').textContent.split(' · ')[0]+'</button>').join('')+'</div><div class="gkey"><span><i class="classroom"></i>瑜伽与音疗</span><span><i class="sport"></i>运动与射击</span><span><i class="spa"></i>SPA</span><span><i class="early"></i>提前到店</span><span><i class="meal"></i>集体安排</span></div><div class="gskip" hidden><button type="button">上午</button><button type="button">午后</button><button type="button">傍晚</button></div><div class="gview" tabindex="0" role="region" aria-label="六人活动时间轴"></div><p class="subtle"><span class="ghelp">左右滑动查看，</span>点按色块查看名单。空白为自由时间，金色竖线只标开始时间。</p><div class="ginfo" aria-live="polite"></div><details><summary>展开当日时间表</summary><div class="glist"></div></details><p class="subtle">拟预约名单 · SPA 请提前 45 分钟到店。调整请在微信群同步，最终时段以酒店及场馆确认为准。</p>';
+box.innerHTML='<div class="daypick" role="group" aria-label="缩放并定位到日期"><button type="button" data-all aria-pressed="true">三天总览</button>'+days.map((d,i)=>'<button type="button" data-day="'+i+'">'+d.querySelector('h3').textContent.split(' · ')[0]+'</button>').join('')+'</div><div class="gkey"><span><i class="classroom"></i>瑜伽与音疗</span><span><i class="sport"></i>运动与射击</span><span><i class="spa"></i>SPA</span><span><i class="early"></i>提前到店</span><span><i class="meal"></i>集体安排</span></div><div class="gview" tabindex="0" role="region" aria-label="六人三日活动时间轴"></div><p class="subtle">点日期放大，左右滑动可跨天查看。点色块看时间和名单。夜间已折叠，金色竖线标记开始时间。</p><div class="ginfo" aria-live="polite"></div><details><summary>展开三天时间表</summary><div class="glist"></div></details><p class="subtle">拟预约名单 · SPA 请提前 45 分钟到店。调整请在微信群同步，最终时段以酒店及场馆确认为准。</p>';
 const view=box.querySelector('.gview'),info=box.querySelector('.ginfo');
-function draw(i){
- const from=[14,8,8][i],to=[20,20,13][i],hours=to-from,items=events[i];
- const jump=box.querySelector('.gskip');jump.hidden=i!==1;
- jump.querySelectorAll('button').forEach((btn,k)=>btn.onclick=()=>{view.scrollLeft=(view.scrollWidth-view.querySelector('.gname').offsetWidth)*[0,5,8][k]/hours});
- const pct=m=>100*m/(hours*60)+'%';
- box.querySelectorAll('[data-day]').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
- let html='<div style="min-width:'+(85+hours*66)+'px;--hour:'+100/hours+'%"><div class="grow gaxis"><div class="gname">泰国时间</div><div class="gtrack">';
- for(let t=from;t<to;t++)html+='<span style="left:'+pct((t-from)*60)+'">'+clock(t*60)+'</span>';
- html+='</div></div>';
- for(const p of people){
- html+='<div class="grow"><div class="gname">'+p+'</div><div class="gtrack">';
+const dates=days.map(d=>d.querySelector('h3').textContent.split(' · ')[0]);
+const from=[14,8,8],hours=[6,12,4],all=box.querySelector('[data-all]'),tabs=box.querySelectorAll('[data-day]');
+const stamp=(i,k)=>i+'-'+k;
+let html='<div class="gwide"><div class="grow gdates"><div class="gname">泰国时间</div>'+dates.map(d=>'<div class="dateband"><span>'+d.split(' ')[0]+'<em class="weekday" style="font-style:normal"> '+d.split(' ')[1]+'</em></span></div>').join('')+'<div></div></div>';
+function track(i,content){return '<div class="gtrack" style="--hour:'+100/hours[i]+'%">'+content+'</div>'}
+html+='<div class="grow gaxis"><div class="gname">成员</div>';
+for(let i=0;i<3;i++){
+ let ticks='';
+ for(let t=0;t<hours[i];t++)ticks+='<span class="'+(t%2?'odd':t%4?'minor':'')+'" style="left:'+100*t/hours[i]+'%">'+clock((t+from[i])*60).slice(0,2)+'<em class="suffix" style="font-style:normal">:00</em></span>';
+ html+=track(i,ticks)
+}
+html+='<div class="gtrack"><span>12</span></div></div>';
+for(const p of people){
+ html+='<div class="grow"><div class="gname">'+p+'</div>';
+ events.forEach((items,i)=>{
+ let blocks='',pct=m=>100*m/(hours[i]*60)+'%';
  items.forEach((e,k)=>{
  if(!e.members.includes(p))return;
- const width=e.end?e.end-e.start:e.label==='退房'?30:60;
- html+='<button type="button" data-slot="'+k+'" aria-pressed="false" aria-label="'+p+' '+e.time+' '+e.title+'" class="gblock'+(e.end?'':' moment')+'" style="left:'+pct(e.start-from*60)+';width:'+pct(width)+'"><span class="'+e.kind+'">'+e.label+'</span></button>';
+ const finish=i===2&&e.start===720, width=e.end?e.end-e.start:e.label==='退房'?30:60;
+ const desc=dates[i]+' · '+e.time+' '+e.title+' · '+e.names;
+ blocks+='<button type="button" data-slot="'+stamp(i,k)+'" aria-pressed="false" aria-label="'+p+' '+desc+'" title="'+desc+'" class="gblock'+(e.end?'':' moment')+(e.kind==='early'?' earlyBlock':'')+'" style="left:'+pct(e.start-from[i]*60)+';width:'+(finish?'calc(var(--tail,36px) - 2px)':pct(width))+'"><span class="'+e.kind+'">'+e.label+'</span></button>';
  });
- html+='</div></div>';
- }
- view.innerHTML=html+'</div>';view.scrollLeft=0;
- info.innerHTML=['<b>16:30–18:00 · 网球与 SPA 同时进行</b>网球 · Matthew、Tian、Campbell<br>SPA · Alan、Sheryl（暂定），15:45 到店','<b>下午分组 · 19:00 集体晚餐</b>Campbell 16:30 结束射击行程，16:45 到店准备 SPA，衔接仅 15 分钟。','<b>11:30 退房、简餐 · 12:00 出发</b>六位报名成员和另一位朋友共七人返回曼谷机场。'][i];
- view.onclick=ev=>{
- const b=ev.target.closest('[data-slot]');if(!b)return;
- const e=items[Number(b.dataset.slot)];
- view.querySelectorAll('[data-slot]').forEach(other=>other.setAttribute('aria-pressed',String(other.dataset.slot===b.dataset.slot)));
- info.innerHTML='<b>'+e.time+' · '+e.title+'</b>'+e.names+(e.kind==='spa'?' · '+clock(e.start-45)+' 到店':'')+(e.title.includes('七人')?'（含未报名的朋友）':'');
- };
- const list=box.querySelector('.glist');list.innerHTML='';
- days[i].querySelectorAll('.slot').forEach(s=>list.appendChild(s.cloneNode(true)));
+ html+=track(i,blocks);
+ });
+ html+='<div></div></div>';
 }
-box.querySelectorAll('[data-day]').forEach((b,i)=>b.onclick=()=>draw(i));
-draw(0);box.hidden=false;source.hidden=true;
+view.innerHTML=html+'</div>';
+const summary='<b>1/1 14:00 午餐入住 → 1/3 12:00 七人返程</b>空白为自由时间。1/2 Campbell 射击返程后，距 16:45 到店准备 SPA 仅 15 分钟。';
+function locate(i){
+ view.classList.toggle('overview',i<0);all.setAttribute('aria-pressed',String(i<0));
+ tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ view.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed','false'));
+ view.scrollLeft=i<0?0:view.querySelectorAll('.dateband')[i].getBoundingClientRect().left-view.querySelector('.gwide').getBoundingClientRect().left-view.querySelector('.gname').offsetWidth;
+ info.innerHTML=i<0?summary:['<b>1/1 · 16:30 网球与 SPA 同时进行</b>Alan、Sheryl 请在 15:45 到店。Sheryl 的项目和时长暂定。','<b>1/2 · 12:00 午餐，19:00 晚餐</b>Campbell 16:30 射击返程，16:45 到店准备 SPA，间隔 15 分钟。','<b>1/3 · 11:30 退房、简餐</b>12:00 七人一起出发返回曼谷机场。'][i];
+}
+view.onclick=ev=>{
+ const b=ev.target.closest('[data-slot]');if(!b)return;
+ const [i,k]=b.dataset.slot.split('-').map(Number),e=events[i][k];
+ view.querySelectorAll('[data-slot]').forEach(other=>other.setAttribute('aria-pressed',String(other.dataset.slot===b.dataset.slot)));
+ info.innerHTML='<b>'+dates[i]+' · '+e.time+' · '+e.title+'</b>'+e.names+(e.kind==='spa'?' · '+clock(e.start-45)+' 到店':'')+(e.title.includes('七人')?'（含未报名的朋友）':'');
+};
+box.querySelector('.glist').innerHTML=source.innerHTML;
+tabs.forEach((b,i)=>b.onclick=()=>locate(i));all.onclick=()=>locate(-1);
+box.hidden=false;source.hidden=true;locate(-1);
 })();
 </script></body></html>
