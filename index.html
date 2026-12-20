@@ -69,7 +69,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <div class="activity"><span class="small">1/3 · 08:00–08:40</span><h3>Sun Salutation Yoga</h3><p>拜日瑜伽</p></div>
 <div class="activity spa-full"><span class="small">1/1 16:30 · 1/2 14:30、17:30</span><h3>THE BARAI Spa</h3><p>报名时请分别选择按摩项目及60 / 90 / 120分钟时长。</p><table class="spa-price"><thead><tr><th>按摩项目 · THB++</th><th>60min</th><th>90min</th><th>120min</th></tr></thead><tbody><tr><td>芳香精油等常规按摩</td><td>3,000</td><td>3,800</td><td>4,300</td></tr><tr><td>深层肌肉按摩</td><td>3,500</td><td>4,200</td><td>待询</td></tr></tbody></table><span class="small">其他项目可在表中填写；具体收费及可选时长以酒店确认。10:00–21:00 · 建议提前45分钟抵达。</span></div>
 <div class="activity"><span class="small">1/1 16:30 网球及私教</span><h3>网球 / 私教</h3><p>Hyatt Regency Hua Hin 酒店自己的网球场；60分钟私教课（类型待确认）。</p></div>
-<div class="activity"><span class="small">1/2 14:00–16:30 · 含往返</span><h3>Hua Hin Shooting Range</h3><p>170 Soi Mu Ban Bo Fai, Hua Hin 77110。项目、费用及时间待场馆确认。</p><a class="small" href="https://maps.app.goo.gl/HipFE196GwqZHZVM9" target="_blank" rel="noopener noreferrer">打开地点导航</a></div>
+<div class="activity"><span class="small">1/2 14:00–16:30 · 含往返</span><h3>Katemanon Shooting &amp; Archery Range - Huahin</h3><p>305 Thap Tai, Hua Hin 77110。场馆建议提前安排往返交通，返程可能较难叫到 Grab 或 Bolt。项目、费用及时段待场馆确认。</p><a class="small" href="https://maps.app.goo.gl/HWUxiJeGiKUCekRm7" target="_blank" rel="noopener noreferrer">打开地点导航</a></div>
 </div><p class="subtle">酒店团体课程40分钟，课程及余位需向酒店核实。SPA为菜单未含服务费及税费价格。其他费用待确认。</p></details></section>
 <section id="party"><div class="sectionhead"><h2>Travel Party</h2><span class="cn">航班、住宿与活动</span></div><div class="card"><div class="toolbar"><div id="memberStatus" class="small">六人航班与住宿 · 12/20 更新</div><button id="share" class="btn ghost" type="button">复制编辑邀请链接</button></div><div id="people" class="people" style="margin-top:10px"></div>
 <div id="profileLocked">
@@ -87,7 +87,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <details id="importDetails"><summary>批量导入已有报名</summary><p class="small">按六人名单导入，仅补充空白项目。</p><form id="importForm" class="form"><label>报名数据<textarea id="importData" rows="5" maxlength="1800" placeholder="粘贴整段报名数据"></textarea></label><button type="submit" class="btn ghost">导入到报名表</button></form></details>
 <div id="profileStatus" class="status" role="status" aria-live="polite"></div>
 <details id="privateTransport"><summary>补充接送备注</summary><p id="privateTransportView" class="small" style="white-space:pre-wrap"></p><form id="privateTransportForm" class="form"><label>接送安排及需核对事项<textarea id="privateTransportInput" maxlength="1800" rows="5" placeholder="填写确认函信息及接送待办"></textarea></label><button type="submit" class="btn ghost">保存接送备注</button></form><div id="privateTransportStatus" class="status" role="status" aria-live="polite"></div></details></div></div><div id="status" class="status" role="status" aria-live="polite"></div></div></section>
-<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播编辑邀请链接。<br>网页版本 · V36</footer></main>
+<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播编辑邀请链接。<br>网页版本 · V37</footer></main>
 <script>
 "use strict";
 const API="https://xzslpmdpqzbokmmnklfl.supabase.co";
@@ -111,7 +111,7 @@ Bangkok:{zoom:14,points:[
 ]},
 HuaHin:{zoom:13,points:[
 {lat:12.53716,lon:99.96693,name:"The Barai / Hyatt Regency",desc:"酒店、SPA、Wellness、网球及私教（同园区）",url:"https://www.google.com/maps/search/?api=1&query=The+Barai+Hua+Hin"},
-{lat:12.63449,lon:99.93027,name:"Hua Hin Shooting Range",desc:"170 Soi Mu Ban Bo Fai · 射击活动",url:"https://maps.app.goo.gl/HipFE196GwqZHZVM9",activity:true},
+{lat:12.545394,lon:99.8687124,name:"Katemanon Shooting & Archery Range - Huahin",desc:"305 Thap Tai · 射击场",url:"https://maps.app.goo.gl/HWUxiJeGiKUCekRm7",activity:true},
 {lat:12.571245,lon:99.955823,name:"华欣夜市 · Hua Hin Night Market",desc:"Dechanuchit Road · 市中心夜市",url:"https://www.google.com/maps/search/?api=1&query=Hua+Hin+Night+Market+Dechanuchit+Road+Hua+Hin+Thailand",activity:true}
 ]}};
 function world(lat,lon,z){let size=256*2**z,r=lat*Math.PI/180;return [(lon+180)/360*size,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*size]}
