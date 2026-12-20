@@ -50,9 +50,9 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <p>Stella 需<b>提前付全款，付款后不可退款</b>。请 7 位参加者逐一回复「确认参加嘉佩乐跨年，知悉全款不退」或「不参加」。未回复不计入付款名单。</p>
 <p>其他安排如需调整，请在截止前提出，逾期按下方方案预约。所有时段以酒店和车行最终确认为准。</p>
 <div class="actions"><a class="btn" href="#schedule">查看活动甘特图</a><a class="btn ghost" href="#logistics">Campbell · 确认车辆</a></div></section>
-<section id="maps"><div class="sectionhead"><h2>Explore the Cities</h2><span class="cn">两地地图 · 酒店与主要活动地点</span></div><div class="grid mapgrid">
-<div class="card mapcard"><div class="toolbar"><h3>Bangkok 曼谷</h3><span class="small">12/31–1/1</span></div><div class="mapframe" id="mapBangkok" aria-label="曼谷酒店与跨年地点地图"></div><div class="maplegend" id="legendBangkok"></div><p class="small">点击地点可打开独立导航。地图不显示实时道路或交通时间。</p></div>
-<div class="card mapcard"><div class="toolbar"><h3>Hua Hin 华欣</h3><span class="small">1/1–1/3</span></div><div class="mapframe" id="mapHuaHin" aria-label="华欣酒店及运动地点地图"></div><div class="maplegend" id="legendHuaHin"></div><p class="small">网球场在 Hyatt Regency 园区内，SPA 与酒店同园区。<a href="https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/huahi/documents/en_us/home/Newsletter.pdf#page=6" target="_blank" rel="noopener noreferrer">酒店官方园区地图</a></p></div>
+<section id="maps"><div class="sectionhead"><h2>Explore the Cities</h2><span class="cn">两地地图 · 酒店、活动与购物</span></div><div class="grid mapgrid">
+<div class="card mapcard"><div class="toolbar"><h3>Bangkok 曼谷</h3><span class="small">12/31–1/1</span></div><div class="mapframe" id="mapBangkok" aria-label="曼谷酒店、跨年地点及购物中心地图"></div><div class="maplegend" id="legendBangkok"></div><p class="small">点击地点可打开独立导航。地图不显示实时道路或交通时间。</p></div>
+<div class="card mapcard"><div class="toolbar"><h3>Hua Hin 华欣</h3><span class="small">1/1–1/3</span></div><div class="mapframe" id="mapHuaHin" aria-label="华欣酒店、运动地点及夜市地图"></div><div class="maplegend" id="legendHuaHin"></div><p class="small">网球场在 Hyatt Regency 园区内，SPA 与酒店同园区。<a href="https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/huahi/documents/en_us/home/Newsletter.pdf#page=6" target="_blank" rel="noopener noreferrer">酒店官方园区地图</a></p></div>
 </div><p class="subtle">标记用于行程定位；Andaz 为 One Bangkok 区域近似位置。点击地点打开导航，地图底图不可用时仍显示相对位置。</p></section>
 <section id="logistics"><div class="sectionhead"><h2>Reservations & Transport</h2><span class="cn">预约及交通</span></div><div class="card tasklist">
 <div class="task"><span class="tag pending-tag">逐人确认</span><div><strong>12/31 · 嘉佩乐 Stella｜Toast till Midnight</strong><p>18:30 晚餐集合，餐厅待定。计划 21:00 前往嘉佩乐，交通待定。22:00 入场，午夜看烟花，次日 01:00 结束。共 7 人，Joel 仅参加跨年夜活动。<b>全款预付，不可退款，请在微信群明确回复。</b></p></div></div>
@@ -87,7 +87,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <details id="importDetails"><summary>批量导入已有报名</summary><p class="small">按六人名单导入，仅补充空白项目。</p><form id="importForm" class="form"><label>报名数据<textarea id="importData" rows="5" maxlength="1800" placeholder="粘贴整段报名数据"></textarea></label><button type="submit" class="btn ghost">导入到报名表</button></form></details>
 <div id="profileStatus" class="status" role="status" aria-live="polite"></div>
 <details id="privateTransport"><summary>补充接送备注</summary><p id="privateTransportView" class="small" style="white-space:pre-wrap"></p><form id="privateTransportForm" class="form"><label>接送安排及需核对事项<textarea id="privateTransportInput" maxlength="1800" rows="5" placeholder="填写确认函信息及接送待办"></textarea></label><button type="submit" class="btn ghost">保存接送备注</button></form><div id="privateTransportStatus" class="status" role="status" aria-live="polite"></div></details></div></div><div id="status" class="status" role="status" aria-live="polite"></div></div></section>
-<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播编辑邀请链接。<br>网页版本 · V31</footer></main>
+<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播编辑邀请链接。<br>网页版本 · V32</footer></main>
 <script>
 "use strict";
 const API="https://xzslpmdpqzbokmmnklfl.supabase.co";
@@ -105,11 +105,14 @@ const locations={
 Bangkok:{zoom:14,points:[
 {lat:13.72959,lon:100.56503,name:"Four Points Sukhumvit 22",desc:"Sukhumvit 22 · 酒店",url:"https://www.google.com/maps/search/?api=1&query=Four+Points+by+Sheraton+Bangkok+Sukhumvit+22"},
 {lat:13.71310,lon:100.51102,name:"Capella Bangkok · Stella",desc:"22:00 入场 · 次日 01:00 结束",url:"https://www.google.com/maps/search/?api=1&query=Stella+Capella+Bangkok",activity:true},
-{lat:13.72725,lon:100.54534,name:"Andaz One Bangkok",desc:"One Bangkok 区域 · 酒店",url:"https://www.google.com/maps/search/?api=1&query=Andaz+One+Bangkok"}
+{lat:13.72725,lon:100.54534,name:"Andaz One Bangkok",desc:"One Bangkok 区域 · 酒店",url:"https://www.google.com/maps/search/?api=1&query=Andaz+One+Bangkok"},
+{lat:13.726694,lon:100.510498,name:"ICONSIAM",desc:"暹罗天地 · 湄南河畔购物中心",url:"https://www.google.com/maps/search/?api=1&query=ICONSIAM+Bangkok+Thailand",activity:true},
+{lat:13.746944,lon:100.539719,name:"CentralWorld",desc:"中央世界购物中心 · 拉差帕颂",url:"https://www.google.com/maps/search/?api=1&query=CentralWorld+Bangkok+Thailand",activity:true}
 ]},
 HuaHin:{zoom:13,points:[
 {lat:12.53716,lon:99.96693,name:"The Barai / Hyatt Regency",desc:"酒店、SPA、Wellness、网球及私教（同园区）",url:"https://www.google.com/maps/search/?api=1&query=The+Barai+Hua+Hin"},
-{lat:12.63449,lon:99.93027,name:"Hua Hin Shooting Range",desc:"170 Soi Mu Ban Bo Fai · 射击活动",url:"https://maps.app.goo.gl/HipFE196GwqZHZVM9",activity:true}
+{lat:12.63449,lon:99.93027,name:"Hua Hin Shooting Range",desc:"170 Soi Mu Ban Bo Fai · 射击活动",url:"https://maps.app.goo.gl/HipFE196GwqZHZVM9",activity:true},
+{lat:12.571245,lon:99.955823,name:"华欣夜市 · Hua Hin Night Market",desc:"Dechanuchit Road · 市中心夜市",url:"https://www.google.com/maps/search/?api=1&query=Hua+Hin+Night+Market+Dechanuchit+Road+Hua+Hin+Thailand",activity:true}
 ]}};
 function world(lat,lon,z){let size=256*2**z,r=lat*Math.PI/180;return [(lon+180)/360*size,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*size]}
 function buildMap(key){const config=locations[key],el=$("map"+key),legend=$("legend"+key),points=config.points.map(p=>({...p,xy:world(p.lat,p.lon,config.zoom)})),xs=points.map(p=>p.xy[0]),ys=points.map(p=>p.xy[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;const h=Math.max((Math.max(...xs)-Math.min(...xs)+172)/1.55,Math.max(...ys)-Math.min(...ys)+150,300),w=h*1.55,left=cx-w/2,top=cy-h/2;let html="";
