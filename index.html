@@ -63,7 +63,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <p><b>1/1 · 6 人自驾去华欣（建议时间）</b><br>睡醒后各自在酒店吃早餐，提前取好车。11:00 从 Four Points 出发，11:30 在 Andaz 接齐。路上简餐，含短暂停留预留 4.5–5 小时，预计 16:00–16:30 抵达 The Barai。</p>
 <p><b>1/2 14:00–16:30 · 3 人自驾往返 Katemanon 射击场</b><br>Sheryl、Campbell、Élodie<br><span class="small">酒店出发单程 17.7 公里 · 约 27 分钟 · 往返建议预留 1 小时</span></p>
 <p><b>1/3 · 华欣返曼谷（建议出发时间）</b></p>
-<div class="ride-plan"><div><b>08:00 · Klook 送机 · 1 人 · 待预订</b><br>Sheryl → 素万那普机场（BKK）<br><span class="small">建议 07:45 前退房，在酒店大堂候车。我们帮 Sheryl 约车直达 BKK，目标 13:00 前到航站楼。JD620 于 16:20 起飞。</span></div><div><b>10:30 · 租车自驾 · 6 人</b><br>Alan、Tian、Élodie、Campbell、Matthew、田野的朋友<br><span class="small">09:00–10:00 早餐，10:00–10:30 退房装车。目标 15:30 前抵达 BKK 出发层。<br>Alan（19:05）、Tian 和 Élodie（19:55）下车直接进航站楼。<br>Campbell、Matthew 和田野的朋友继续开回曼谷市区还车。</span></div></div>
+<div class="ride-plan"><div><b>09:00 · Klook 送机 · 1 人 · 待预订</b><br>Sheryl → 素万那普机场（BKK）<br><span class="small">建议 08:45 前退房，在大堂候车。我们帮 Sheryl 约车直达 BKK。JD620 于 16:20 起飞，按航司建议争取 13:20 前到。若车程 5 小时，14:00 到达，距起飞 2 小时 20 分钟。</span></div><div><b>10:30 · 租车自驾 · 6 人</b><br>Alan、Tian、Élodie、Campbell、Matthew、田野的朋友<br><span class="small">09:00–10:00 早餐，10:00–10:30 退房装车。目标 15:30 前抵达 BKK 出发层。<br>Alan（19:05）、Tian 和 Élodie（19:55）下车直接进航站楼。<br>Campbell、Matthew 和田野的朋友继续开回曼谷市区还车。</span></div></div>
 <p class="small">1/3 是元旦连假最后一天，返程按 5 小时预留。出发前查看实时路况，拥堵时提早走。Campbell 跟进租车，费用及市区还车门店、时间待确认。</p></div></div></div></section>
 <section id="stays"><div class="sectionhead"><h2>Our Stays</h2><span class="cn">曼谷及华欣</span></div><div class="grid">
 <div class="card"><span class="tag">12/31 · 曼谷</span><h3 style="margin-top:10px">Four Points Sukhumvit 22<br>Andaz One Bangkok</h3><p>1 月 1 日出发的六人中，五人住 Four Points，一人住 Andaz。Joel 仅参加跨年夜，另计。</p><div class="actions"><a class="btn ghost" href="https://www.marriott.com/en-us/hotels/bkkfo-four-points-bangkok-sukhumvit-22/overview/" target="_blank" rel="noopener noreferrer">Four Points 官网</a><a class="btn ghost" href="https://www.hyatt.com/andaz/en-US/bkkaz-andaz-one-bangkok" target="_blank" rel="noopener noreferrer">Andaz 官网</a></div></div>
@@ -100,7 +100,7 @@ section{margin-top:34px;scroll-margin-top:74px}.sectionhead{display:flex;align-i
 <details id="importDetails"><summary>批量导入已有报名</summary><p class="small">按六人名单导入，仅补充空白项目。</p><form id="importForm" class="form"><label>报名数据<textarea id="importData" rows="5" maxlength="1800" placeholder="粘贴整段报名数据"></textarea></label><button type="submit" class="btn ghost">导入到报名表</button></form></details>
 <div id="profileStatus" class="status" role="status" aria-live="polite"></div>
 <details id="privateTransport"><summary>补充接送备注</summary><p id="privateTransportView" class="small" style="white-space:pre-wrap"></p><form id="privateTransportForm" class="form"><label>接送安排及需核对事项<textarea id="privateTransportInput" maxlength="1800" rows="5" placeholder="填写确认函信息及接送待办"></textarea></label><button type="submit" class="btn ghost">保存接送备注</button></form><div id="privateTransportStatus" class="status" role="status" aria-live="polite"></div></details></div></div><div id="status" class="status" role="status" aria-live="polite"></div></div></section>
-<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播编辑邀请链接。<br>网页版本 · V44</footer></main>
+<footer class="foot">THAILAND ESCAPE · 2027 — 行程安排为规划，具体预订待确认。请勿公开传播编辑邀请链接。<br>网页版本 · V45</footer></main>
 <script>
 "use strict";
 const API="https://xzslpmdpqzbokmmnklfl.supabase.co";
@@ -324,7 +324,7 @@ function build(day,dayIndex){
 }
 const events=days.map(build);
 events[2].push(
- {members:['Sheryl'],names:'Sheryl',time:'08:00',title:'建议出发 · Klook 送机至 BKK（待预订）',start:480,kind:'meal',label:'送机'},
+ {members:['Sheryl'],names:'Sheryl',time:'09:00',title:'建议出发 · Klook 送机至 BKK（待预订）',start:540,kind:'meal',label:'送机'},
  {members:people.filter(p=>p!=='Sheryl'),names:'6 人 · 含田野的朋友',time:'10:30',title:'建议出发 · 先送 3 人至 BKK 出发层，另 3 人开回市区还车',start:630,kind:'meal',label:'出发'}
 );
 // Dashed bands represent approximate arrival windows, not booked durations.
@@ -361,7 +361,7 @@ for(const p of people){
  html+='<div></div></div>';
 }
 view.innerHTML=html+'</div>';
-const summary='<b>建议出发时间 · 泰国当地时间</b>1/1 11:00 Four Points 出发，11:30 Andaz 接齐。若晚到，优先缩短网球，晚餐留在酒店。1/3 Sheryl 08:00 单独送机，其余 6 人 10:30 自驾出发，先送机再回市区还车。田野的朋友 1/2 上午 10 点多抵达曼谷，下午抵达华欣（具体时间待定），参加当天晚餐和次日早餐。酒店至射击场单程 17.7 公里，自驾约 27 分钟。1/2 Campbell 和 Élodie 射击返程后，到 17:15 报到前有 45 分钟休息。两天的早间瑜伽均可自选。';
+const summary='<b>建议出发时间 · 泰国当地时间</b>1/1 11:00 Four Points 出发，11:30 Andaz 接齐。若晚到，优先缩短网球，晚餐留在酒店。1/3 Sheryl 09:00 单独送机，其余 6 人 10:30 自驾出发，先送机再回市区还车。田野的朋友 1/2 上午 10 点多抵达曼谷，下午抵达华欣（具体时间待定），参加当天晚餐和次日早餐。酒店至射击场单程 17.7 公里，自驾约 27 分钟。1/2 Campbell 和 Élodie 射击返程后，到 17:15 报到前有 45 分钟休息。两天的早间瑜伽均可自选。';
 view.classList.add('overview');info.innerHTML=summary;
 view.onclick=ev=>{
  const b=ev.target.closest('[data-slot]');if(!b)return;
